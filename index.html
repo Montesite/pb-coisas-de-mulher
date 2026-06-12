@@ -1,0 +1,964 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PB Coisas de Mulher</title>
+  <meta name="description" content="PB Coisas de Mulher – Curadoria de moda fitness, moda praia e comfywear para mulheres reais em Guaíba/RS. Se você gosta, use!">
+  <meta name="robots" content="index, follow">
+  <meta name="author" content="PB Coisas de Mulher">
+  <meta name="theme-color" content="#EB4615">
+  <meta property="og:title" content="PB Coisas de Mulher">
+  <meta property="og:description" content="Curadoria de moda fitness, moda praia e comfywear para mulheres reais em Guaíba/RS. Se você gosta, use!">
+  <meta property="og:image" content="logos/img300.jpg">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://www.pbcoisasdemulher.com.br">
+  <meta property="og:locale" content="pt_BR">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="PB Coisas de Mulher">
+  <meta name="twitter:description" content="Curadoria de moda fitness, moda praia e comfywear para mulheres reais.">
+  <meta name="twitter:image" content="logos/img300.jpg">
+  <link rel="icon" type="image/jpeg" href="logos/img304.jpg">
+  <link rel="apple-touch-icon" href="logos/img300.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,600&family=Great+Vibes&family=Nunito:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    :root{
+      --coral:#EB4615;
+      --teal:#66BBC4;
+      --teal-light:#A9D0D6;
+      --pink:#ED018B;
+      --bg-light:#FFF5F8;
+      --white:#ffffff;
+      --dark:#1a1a1a;
+      --mid:#555555;
+      --light:#888888;
+      --grad:linear-gradient(135deg,#EB4615 0%,#ED018B 100%);
+      --grad-r:linear-gradient(135deg,#ED018B 0%,#EB4615 100%);
+      --shadow-sm:0 2px 8px rgba(0,0,0,.08);
+      --shadow-md:0 8px 24px rgba(0,0,0,.12);
+      --shadow-lg:0 16px 48px rgba(0,0,0,.16);
+      --r-sm:8px;--r-md:16px;--r-lg:24px;
+      --hh:80px;
+    }
+    html{scroll-behavior:smooth;font-size:16px}
+    body{font-family:'Nunito',sans-serif;color:var(--dark);background:var(--white);overflow-x:hidden;line-height:1.6}
+    img{max-width:100%;height:auto;display:block}
+    a{text-decoration:none;color:inherit}
+    ul{list-style:none}
+    h1,h2,h3{font-family:'Cormorant Garamond',serif;line-height:1.2}
+    .script{font-family:'Great Vibes',cursive}
+
+    /* Layout */
+    .container{width:100%;max-width:1200px;margin:0 auto;padding:0 1.5rem}
+    .section{padding:5rem 0}
+    .section-tag{display:inline-block;font-size:.8rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--coral);margin-bottom:.75rem}
+    .divider{width:60px;height:3px;background:var(--grad);border-radius:2px;margin:1rem auto}
+    .section-header{text-align:center;margin-bottom:3.5rem}
+    .section-header h2{font-size:clamp(2rem,4vw,2.8rem);font-weight:600;margin-bottom:.75rem}
+    .section-header p{font-size:1.05rem;color:var(--mid);max-width:600px;margin:0 auto;line-height:1.7}
+
+    /* Buttons */
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;padding:.875rem 2rem;border-radius:50px;font-family:'Nunito',sans-serif;font-size:.95rem;font-weight:700;cursor:pointer;border:none;transition:all .3s ease}
+    .btn-primary{background:var(--grad);color:var(--white)}
+    .btn-primary:hover{background:var(--grad-r);transform:translateY(-2px);box-shadow:0 8px 20px rgba(235,70,21,.4)}
+    .btn-outline-light{background:rgba(255,255,255,.15);color:var(--white);border:2px solid rgba(255,255,255,.6)}
+    .btn-outline-light:hover{background:var(--white);color:var(--coral);border-color:var(--white)}
+    .btn-wa{background:#25D366;color:var(--white)}
+    .btn-wa:hover{background:#1fb855;transform:translateY(-2px);box-shadow:0 8px 20px rgba(37,211,102,.4)}
+
+    /* Header */
+    #header{position:fixed;top:0;left:0;width:100%;height:var(--hh);background:rgba(255,255,255,.97);backdrop-filter:blur(10px);box-shadow:var(--shadow-sm);z-index:1000;transition:all .3s ease}
+    #header.scrolled{height:68px;box-shadow:var(--shadow-md)}
+    .header-inner{height:100%;display:flex;align-items:center;justify-content:space-between;gap:1.5rem}
+    .logo-wrap img{height:52px;width:auto;object-fit:contain}
+    .main-nav{display:flex;align-items:center;gap:.15rem}
+    .nav-link{font-size:.875rem;font-weight:600;color:var(--mid);padding:.45rem .85rem;border-radius:50px;transition:all .2s ease}
+    .nav-link:hover{color:var(--coral);background:rgba(235,70,21,.07)}
+    .btn-wa-header{display:inline-flex;align-items:center;gap:.4rem;padding:.55rem 1.2rem;background:#25D366;color:var(--white);border-radius:50px;font-size:.85rem;font-weight:700;transition:all .3s ease}
+    .btn-wa-header:hover{background:#1fb855;transform:translateY(-1px);box-shadow:0 4px 12px rgba(37,211,102,.4)}
+    .menu-toggle{display:none;background:none;border:none;cursor:pointer;padding:.5rem;flex-direction:column;gap:5px}
+    .menu-toggle span{display:block;width:24px;height:2px;background:var(--dark);border-radius:2px;transition:all .3s ease}
+    .mobile-nav{display:none;position:fixed;top:var(--hh);left:0;width:100%;background:var(--white);padding:1.5rem;box-shadow:var(--shadow-md);z-index:999;flex-direction:column;gap:.5rem}
+    .mobile-nav.active{display:flex}
+    .mobile-nav .nav-link{padding:.875rem 1.25rem;font-size:1rem;border-radius:var(--r-sm)}
+
+    /* Hero */
+    #inicio{min-height:100vh;padding-top:var(--hh);background:linear-gradient(135deg,#EB4615 0%,#ED018B 100%);position:relative;display:flex;align-items:center;overflow:hidden}
+    .hero-logo-bg{position:absolute;left:0;top:0;width:55%;height:100%;display:flex;align-items:center;justify-content:center;pointer-events:none;z-index:0}
+    .hero-logo-bg img{width:88%;opacity:.17;object-fit:contain;mix-blend-mode:luminosity}
+    .hero-strips{position:absolute;right:0;top:0;bottom:0;width:40%;display:flex;gap:.75rem;overflow:hidden;transform:rotate(-6deg) scale(1.22);transform-origin:center center;z-index:0}
+    .hero-strip{flex:1;overflow:hidden}
+    .hero-strip-inner{display:flex;flex-direction:column;gap:.75rem}
+    .hero-strip img{width:100%;aspect-ratio:2/3;object-fit:cover;border-radius:var(--r-md);display:block}
+    @keyframes scrollUp{0%{transform:translateY(0)}100%{transform:translateY(-50%)}}
+    @keyframes scrollDown{0%{transform:translateY(-50%)}100%{transform:translateY(0)}}
+    .hero-strip--up .hero-strip-inner{animation:scrollUp 48s linear infinite}
+    .hero-strip--down .hero-strip-inner{animation:scrollDown 38s linear infinite}
+    .hero-content{position:relative;z-index:1;padding:3rem 0}
+    .hero-text{max-width:530px;color:var(--white)}
+    .hero-pretitle{font-size:.8rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.75);margin-bottom:1rem;display:block}
+    .hero-text h1{font-size:clamp(2.5rem,5vw,4rem);font-weight:600;color:var(--white);margin-bottom:.875rem;line-height:1.05}
+    .hero-text h2{font-size:clamp(1rem,1.8vw,1.3rem);font-weight:400;color:rgba(255,255,255,.88);margin-bottom:1.5rem;font-family:'Nunito',sans-serif;line-height:1.6}
+    .hero-slogan{font-family:'Great Vibes',cursive;font-size:clamp(2rem,4vw,3rem);color:rgba(255,255,255,.92);margin-bottom:2.5rem;display:block}
+    .hero-buttons{display:flex;gap:1rem;flex-wrap:wrap}
+
+    /* Sobre */
+    #sobre{background:var(--bg-light)}
+    .sobre-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;margin-bottom:4rem}
+    .sobre-text h2{font-size:clamp(2rem,3.5vw,2.8rem);font-weight:600;margin-bottom:.25rem}
+    .sobre-text .script-accent{font-family:'Great Vibes',cursive;font-size:clamp(1.5rem,3vw,2.2rem);color:var(--coral);display:block;margin-bottom:1.5rem}
+    .sobre-text p{color:var(--mid);font-size:1rem;line-height:1.85;margin-bottom:1rem}
+    .sobre-foto-single{border-radius:var(--r-md);overflow:hidden;box-shadow:var(--shadow-md)}
+    .sobre-foto-single img{width:100%;height:auto;display:block;object-fit:contain}
+    .timeline{display:flex;gap:1.5rem;margin-top:2.5rem}
+    .timeline-item{flex:1;text-align:center;padding:1.5rem 1rem;background:var(--white);border-radius:var(--r-md);box-shadow:var(--shadow-sm);transition:box-shadow .3s ease}
+    .timeline-item:hover{box-shadow:var(--shadow-md)}
+    .timeline-year{font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:600;background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:.4rem}
+    .timeline-text{font-size:.875rem;color:var(--mid);line-height:1.5}
+    .socias-grid{display:grid;grid-template-columns:1fr 1fr;gap:2rem;max-width:780px;margin:2.5rem auto 0}
+    .socia-card{background:var(--white);border-radius:var(--r-lg);overflow:hidden;box-shadow:var(--shadow-md);transition:transform .3s ease}
+    .socia-card:hover{transform:translateY(-6px)}
+    .socia-foto{height:310px;overflow:hidden}
+    .socia-foto img{width:100%;height:100%;object-fit:cover;transition:transform .4s ease}
+    .socia-card:hover .socia-foto img{transform:scale(1.05)}
+    .socia-info{padding:1.5rem}
+    .socia-info h3{font-size:1.4rem;font-weight:600;margin-bottom:.25rem}
+    .socia-info p{font-size:.9rem;color:var(--mid)}
+
+    /* Nossa loja */
+    #loja{background:var(--white)}
+    .loja-grid{display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:280px;gap:1rem}
+    .loja-foto{border-radius:var(--r-md);overflow:hidden;cursor:pointer}
+    .loja-foto.wide{grid-column:span 2}
+    .loja-foto img{width:100%;height:100%;object-fit:cover;transition:transform .4s ease}
+    .loja-foto:hover img{transform:scale(1.05)}
+
+    /* Produtos */
+    #produtos{background:var(--bg-light)}
+    .produtos-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem}
+    .produto-card{background:var(--white);border-radius:var(--r-lg);overflow:hidden;box-shadow:var(--shadow-sm);transition:all .3s ease}
+    .produto-card:hover{transform:translateY(-8px);box-shadow:var(--shadow-lg)}
+    .produto-img{height:380px;overflow:hidden;position:relative}
+    .produto-img img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+    .produto-card:hover .produto-img img{transform:scale(1.08)}
+    .produto-badge{position:absolute;top:1rem;left:1rem;background:var(--grad);color:var(--white);font-size:.75rem;font-weight:700;padding:.3rem .75rem;border-radius:50px;letter-spacing:.05em}
+    .produto-body{padding:1.75rem}
+    .produto-body h3{font-size:1.5rem;font-weight:600;margin-bottom:.6rem}
+    .produto-body p{font-size:.95rem;color:var(--mid);line-height:1.7;margin-bottom:1.25rem}
+    .produto-tags{display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:1.25rem}
+    .produto-tag{background:rgba(102,187,196,.12);color:#3fa8b3;font-size:.8rem;font-weight:600;padding:.28rem .7rem;border-radius:50px}
+    .produto-sizes{font-size:.85rem;color:var(--light);font-weight:600}
+
+    /* Galeria */
+    #galeria{background:var(--white)}
+    .galeria-grid{columns:3;gap:1rem}
+    .galeria-item{break-inside:avoid;margin-bottom:1rem;border-radius:var(--r-md);overflow:hidden;cursor:pointer;position:relative}
+    .galeria-item img{width:100%;height:auto;display:block;transition:transform .4s ease}
+    .galeria-item:hover img{transform:scale(1.05)}
+    .galeria-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(235,70,21,.55),transparent);opacity:0;transition:opacity .3s ease}
+    .galeria-item:hover .galeria-overlay{opacity:1}
+
+    /* Depoimentos */
+    #depoimentos{background:var(--bg-light)}
+    .depoimentos-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem}
+    .depoimento-card{background:var(--white);border-radius:var(--r-lg);padding:2rem 1.75rem;box-shadow:var(--shadow-sm);transition:transform .3s ease,box-shadow .3s ease;display:flex;flex-direction:column;gap:.75rem}
+    .depoimento-card:hover{transform:translateY(-5px);box-shadow:var(--shadow-md)}
+    .depoimento-stars{color:#FBBF24;font-size:1.2rem;letter-spacing:.05em}
+    .depoimento-header{display:flex;align-items:center;gap:.75rem}
+    .depoimento-avatar{width:44px;height:44px;border-radius:50%;background:var(--grad);display:flex;align-items:center;justify-content:center;color:var(--white);font-weight:700;font-size:1rem;flex-shrink:0}
+    .depoimento-meta{flex:1}
+    .depoimento-nome{font-weight:700;font-size:.95rem;color:var(--dark);line-height:1.2}
+    .depoimento-data{font-size:.8rem;color:var(--light);margin-top:.15rem}
+    .depoimento-texto{font-size:.95rem;color:var(--mid);line-height:1.75;flex:1}
+    .depoimento-source{display:flex;align-items:center;gap:.4rem;font-size:.78rem;color:var(--light);margin-top:.25rem}
+    .depoimento-source svg{color:#4285F4}
+
+    /* Contato */
+    #contato{background:var(--white)}
+    .contato-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:start}
+    .contato-info h3{font-size:1.5rem;font-weight:600;margin-bottom:2rem}
+    .contato-item{display:flex;align-items:flex-start;gap:1rem;margin-bottom:1.5rem}
+    .contato-icon{width:44px;height:44px;border-radius:50%;background:var(--grad);display:flex;align-items:center;justify-content:center;flex-shrink:0;color:var(--white)}
+    .contato-detail strong{display:block;font-size:.8rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;margin-bottom:.25rem}
+    .contato-detail span,.contato-detail a{font-size:.95rem;color:var(--mid);line-height:1.5}
+    .contato-detail a:hover{color:var(--coral)}
+    .mapa-wrap{border-radius:var(--r-lg);overflow:hidden;box-shadow:var(--shadow-md);height:420px}
+    .mapa-wrap iframe{width:100%;height:100%;border:none;display:block}
+
+    /* Footer */
+    footer{background:#111111;color:rgba(255,255,255,.75);padding:3.5rem 0 2rem}
+    .footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:3rem;margin-bottom:2.5rem}
+    .footer-logo-img{height:56px;width:auto;object-fit:contain;margin-bottom:1.25rem;border-radius:var(--r-sm)}
+    .footer-brand p{font-size:.9rem;line-height:1.7;color:rgba(255,255,255,.55);max-width:300px}
+    .footer-cnpj{font-size:.78rem;color:rgba(255,255,255,.3);margin-top:.75rem}
+    .social-links{display:flex;gap:.75rem;margin-top:1.5rem}
+    .social-link{width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.08);display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.7);transition:all .2s ease}
+    .social-link:hover{background:var(--coral);color:var(--white)}
+    .footer-col h4{font-family:'Cormorant Garamond',serif;font-size:1.1rem;font-weight:600;color:var(--white);margin-bottom:1.25rem}
+    .footer-links{display:flex;flex-direction:column;gap:.55rem}
+    .footer-links a{font-size:.875rem;color:rgba(255,255,255,.55);transition:color .2s}
+    .footer-links a:hover{color:var(--teal-light)}
+    .footer-contact-list{display:flex;flex-direction:column;gap:.6rem}
+    .footer-contact-list a,.footer-contact-list span{font-size:.875rem;color:rgba(255,255,255,.55)}
+    .footer-contact-list a:hover{color:var(--teal-light)}
+    .footer-bottom{border-top:1px solid rgba(255,255,255,.08);padding-top:1.5rem;display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap}
+    .footer-bottom p{font-size:.78rem;color:rgba(255,255,255,.3)}
+
+    /* WhatsApp float */
+    .whatsapp-float{position:fixed;bottom:2rem;right:2rem;width:56px;height:56px;background:#25D366;border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--white);box-shadow:0 4px 16px rgba(37,211,102,.45);z-index:998;transition:background .2s ease,box-shadow .2s ease}
+    .whatsapp-float:hover{background:#1fb855;box-shadow:0 6px 20px rgba(37,211,102,.6)}
+    .whatsapp-float svg{width:28px;height:28px;fill:var(--white)}
+
+    /* Lightbox */
+    .lightbox{display:none;position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:9999;align-items:center;justify-content:center}
+    .lightbox.active{display:flex}
+    .lightbox img{max-width:90vw;max-height:90vh;object-fit:contain;border-radius:var(--r-sm)}
+    .lightbox-close{position:absolute;top:1.5rem;right:1.5rem;background:rgba(255,255,255,.15);border:none;color:var(--white);width:44px;height:44px;border-radius:50%;font-size:1.5rem;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .2s}
+    .lightbox-close:hover{background:rgba(255,255,255,.25)}
+    .lightbox-prev,.lightbox-next{position:absolute;top:50%;transform:translateY(-50%);background:rgba(255,255,255,.15);border:none;color:var(--white);width:52px;height:52px;border-radius:50%;font-size:2.2rem;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .2s;z-index:1;line-height:1}
+    .lightbox-prev:hover,.lightbox-next:hover{background:rgba(255,255,255,.3)}
+    .lightbox-prev{left:1.5rem}
+    .lightbox-next{right:1.5rem}
+    .lightbox-counter{position:absolute;bottom:1.5rem;left:50%;transform:translateX(-50%);color:rgba(255,255,255,.75);font-family:'Nunito',sans-serif;font-size:.9rem;font-weight:600;letter-spacing:.08em;pointer-events:none}
+    @media(max-width:600px){.lightbox-prev{left:.5rem}.lightbox-next{right:.5rem}}
+
+    /* AOS */
+    [data-aos]{opacity:0;transform:translateY(28px);transition:opacity .65s ease,transform .65s ease}
+    [data-aos].aos-animate{opacity:1;transform:translateY(0)}
+
+    /* Responsive */
+    @media(max-width:1024px){
+      .hero-strips{display:none}
+      .hero-logo-bg{width:100%;opacity:.12}
+      .sobre-grid{grid-template-columns:1fr;gap:2.5rem}
+      .produtos-grid{grid-template-columns:1fr 1fr}
+      .galeria-grid{columns:2}
+      .footer-grid{grid-template-columns:1fr 1fr}
+    }
+    @media(max-width:768px){
+      :root{--hh:68px}
+      .main-nav{display:none}.header-cta{display:none}.menu-toggle{display:flex}
+      .timeline{flex-direction:column;gap:1rem}
+      .socias-grid{grid-template-columns:1fr;max-width:360px}
+      .loja-grid{grid-template-columns:1fr 1fr;grid-auto-rows:220px}
+      .loja-foto.wide{grid-column:span 2}
+      .produtos-grid{grid-template-columns:1fr}
+      .depoimentos-grid{grid-template-columns:1fr}
+      .contato-grid{grid-template-columns:1fr;gap:2.5rem}
+      .footer-grid{grid-template-columns:1fr;gap:2rem}
+    }
+    @media(max-width:480px){
+      .section{padding:3.5rem 0}
+      .hero-buttons{flex-direction:column}
+      .hero-buttons .btn{width:100%;justify-content:center}
+      .galeria-grid{columns:1}
+    }
+  </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header id="header">
+  <div class="container">
+    <div class="header-inner">
+      <a href="#inicio" class="logo-wrap" aria-label="PB Coisas de Mulher – início">
+        <img src="logos/img300.jpg" alt="Logo PB Coisas de Mulher">
+      </a>
+      <nav class="main-nav" aria-label="Navegação principal">
+        <a href="#inicio" class="nav-link">Início</a>
+        <a href="#sobre" class="nav-link">Sobre</a>
+        <a href="#loja" class="nav-link">Nossa loja</a>
+        <a href="#produtos" class="nav-link">Produtos</a>
+        <a href="#galeria" class="nav-link">Galeria</a>
+        <a href="#depoimentos" class="nav-link">Depoimentos</a>
+        <a href="#contato" class="nav-link">Contato</a>
+      </nav>
+      <div class="header-cta">
+        <a href="https://wa.me/5551997026453" class="btn-wa-header" target="_blank" rel="noopener noreferrer" aria-label="Falar pelo WhatsApp">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          WhatsApp
+        </a>
+      </div>
+      <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- MOBILE NAV -->
+<nav class="mobile-nav" id="mobileNav" aria-label="Menu mobile">
+  <a href="#inicio" class="nav-link">Início</a>
+  <a href="#sobre" class="nav-link">Sobre</a>
+  <a href="#loja" class="nav-link">Nossa loja</a>
+  <a href="#produtos" class="nav-link">Produtos</a>
+  <a href="#galeria" class="nav-link">Galeria</a>
+  <a href="#depoimentos" class="nav-link">Depoimentos</a>
+  <a href="#contato" class="nav-link">Contato</a>
+  <a href="https://wa.me/5551997026453" class="btn btn-wa" style="margin-top:.5rem" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+</nav>
+
+<!-- HERO -->
+<section id="inicio" aria-label="Início">
+  <div class="hero-logo-bg" aria-hidden="true">
+    <img src="logos/img304.jpg" alt="">
+  </div>
+  <div class="hero-strips" aria-hidden="true">
+    <div class="hero-strip hero-strip--up">
+      <div class="hero-strip-inner">
+        <img src="PB%20Coisas%20de%20Mulher_midias/001_socia_pamela_ensaio_de_fotos_look_comfy.jpeg" alt="">
+        <img src="iloveimg-compressed/IMG05074.jpg" alt="">
+        <img src="PB%20Coisas%20de%20Mulher_midias/019_socia_pamela_ensaio_de_fotos_look_fitness.jpg" alt="">
+        <img src="iloveimg-compressed/5.%20LOOKBOOK%20-%202627%2B2628.jpeg" alt="">
+        <img src="PB%20Coisas%20de%20Mulher_midias/023_look_beach_tennis_esportes_de_raquete.jpeg" alt="">
+        <img src="iloveimg-compressed/photo_2026-02-10_08-22-42.jpg" alt="">
+        <img src="PB%20Coisas%20de%20Mulher_midias/027_ensaio_moda_praia_beachwear.jpeg" alt="">
+        <img src="iloveimg-compressed/photo_2026-02-19_08-42-49.jpg" alt="">
+        <img src="PB%20Coisas%20de%20Mulher_midias/038_regata_carol.jpg" alt="">
+        <img src="PB%20Coisas%20de%20Mulher_midias/003_socia_pamela_ensaio_de_fotos_mostrando_look_que_combina_o_fitness_com_looks_mais_casuais.jpeg" alt="">
+        <img src="PB%20Coisas%20de%20Mulher_midias/001_socia_pamela_ensaio_de_fotos_look_comfy.jpeg" alt="">
+        <img src="iloveimg-compressed/IMG05074.jpg" alt="">
+        <img src="PB%20Coisas%20de%20Mulher_midias/019_socia_pamela_ensaio_de_fotos_look_fitness.jpg" alt="">
+        <img src="iloveimg-compressed/5.%20LOOKBOOK%20-%202627%2B2628.jpeg" alt="">
+        <img src="PB%20Coisas%20de%20Mulher_midias/023_look_beach_tennis_esportes_de_raquete.jpeg" alt="">
+        <img src="iloveimg-compressed/photo_2026-02-10_08-22-42.jpg" alt="">
+        <img src="PB%20Coisas%20de%20Mulher_midias/027_ensaio_moda_praia_beachwear.jpeg" alt="">
+        <img src="iloveimg-compressed/photo_2026-02-19_08-42-49.jpg" alt="">
+        <img src="PB%20Coisas%20de%20Mulher_midias/038_regata_carol.jpg" alt="">
+        <img src="PB%20Coisas%20de%20Mulher_midias/003_socia_pamela_ensaio_de_fotos_mostrando_look_que_combina_o_fitness_com_looks_mais_casuais.jpeg" alt="">
+      </div>
+    </div>
+    <div class="hero-strip hero-strip--down">
+      <div class="hero-strip-inner">
+        <img src="PB%20Coisas%20de%20Mulher_midias/002_socia_pamela_ensaio_de_fotos_look_fitness.jpeg" alt="">
+        <img src="iloveimg-compressed/IMG05088.jpg" alt="">
+        <img src="PB%20Coisas%20de%20Mulher_midias/004_socia_giovana_em_ensaio_de_fotos.jpg" alt="">
+        <img src="iloveimg-compressed/5.%20LOOKBOOK%20-%202627%2B2628%20(1).jpeg" alt="">
+        <img src="PB%20Coisas%20de%20Mulher_midias/029_ensaio_moda_praia_beachwear.jpeg" alt="">
+        <img src="iloveimg-compressed/photo_2026-02-10_08-22-42%20(2).jpg" alt="">
+        <img src="PB%20Coisas%20de%20Mulher_midias/025_look_beach_tennis_esportes_de_raquete.jpg" alt="">
+        <img src="iloveimg-compressed/photo_2026-02-19_08-42-50.jpg" alt="">
+        <img src="PB%20Coisas%20de%20Mulher_midias/042_look_fitness.jpg" alt="">
+        <img src="PB%20Coisas%20de%20Mulher_midias/020_socia_pamela_ensaio_de_fotos_interno_loja.jpg" alt="">
+        <img src="PB%20Coisas%20de%20Mulher_midias/002_socia_pamela_ensaio_de_fotos_look_fitness.jpeg" alt="">
+        <img src="iloveimg-compressed/IMG05088.jpg" alt="">
+        <img src="PB%20Coisas%20de%20Mulher_midias/004_socia_giovana_em_ensaio_de_fotos.jpg" alt="">
+        <img src="iloveimg-compressed/5.%20LOOKBOOK%20-%202627%2B2628%20(1).jpeg" alt="">
+        <img src="PB%20Coisas%20de%20Mulher_midias/029_ensaio_moda_praia_beachwear.jpeg" alt="">
+        <img src="iloveimg-compressed/photo_2026-02-10_08-22-42%20(2).jpg" alt="">
+        <img src="PB%20Coisas%20de%20Mulher_midias/025_look_beach_tennis_esportes_de_raquete.jpg" alt="">
+        <img src="iloveimg-compressed/photo_2026-02-19_08-42-50.jpg" alt="">
+        <img src="PB%20Coisas%20de%20Mulher_midias/042_look_fitness.jpg" alt="">
+        <img src="PB%20Coisas%20de%20Mulher_midias/020_socia_pamela_ensaio_de_fotos_interno_loja.jpg" alt="">
+      </div>
+    </div>
+  </div>
+  <div class="container">
+    <div class="hero-content">
+      <div class="hero-text">
+        <span class="hero-pretitle">Moda fitness · Praia · Comfy</span>
+        <h1>PB Coisas de Mulher</h1>
+        <h2>Curadoria de moda pensada para mulheres reais — com conforto, qualidade e estilo que fazem sentido para você</h2>
+        <span class="hero-slogan">Se você gosta, use!</span>
+        <div class="hero-buttons">
+          <a href="#produtos" class="btn btn-outline-light">Ver produtos</a>
+          <a href="https://wa.me/5551997026453" class="btn btn-wa" target="_blank" rel="noopener noreferrer">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+            Falar conosco
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SOBRE -->
+<section id="sobre" class="section" aria-labelledby="sobre-h2">
+  <div class="container">
+    <div class="sobre-grid">
+      <div class="sobre-text" data-aos>
+        <span class="section-tag">Nossa história</span>
+        <h2 id="sobre-h2">Uma marca nascida da</h2>
+        <span class="script-accent">paixão</span>
+        <p>A PB nasceu em 2020, durante a pandemia, quando Pamela Borges — personal trainer apaixonada pelo universo fitness e pelo bem-estar feminino — começou uma pequena revenda de roupas fitness. O que começou como forma de complementar a renda rapidamente ganhou significado.</p>
+        <p>Em 2022, Giovana Marcela, inicialmente aluna de Pamela, entrou como sócia e passou a construir a marca junto, consolidando os valores que guiam a PB até hoje.</p>
+        <p>Em 2024, após a enchente que atingiu o Rio Grande do Sul e afetou o estoque da loja, a PB transformou o desafio em um novo começo — e abriu seu primeiro espaço físico próprio em Guaíba.</p>
+        <div class="timeline">
+          <div class="timeline-item">
+            <div class="timeline-year">2020</div>
+            <div class="timeline-text">Início das revendas fitness por Pamela Borges</div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-year">2022</div>
+            <div class="timeline-text">Giovana Marcela entra como sócia</div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-year">2024</div>
+            <div class="timeline-text">Abertura da loja física própria em Guaíba/RS</div>
+          </div>
+        </div>
+      </div>
+      <div class="sobre-foto-single" data-aos>
+        <img src="PB%20Coisas%20de%20Mulher_midias/005_socias_giovana_e_pamela_brindando_o_aniversario_de_1_ano_de_loja.jpg" alt="Sócias Giovana e Pamela celebrando 1 ano da loja PB Coisas de Mulher">
+      </div>
+    </div>
+
+    <!-- Missão -->
+    <div class="section-header" data-aos>
+      <span class="section-tag">Nossa missão</span>
+      <h2>Porque vestir-se bem começa por sentir-se bem</h2>
+      <div class="divider"></div>
+      <p>Escolhemos cada peça como se fosse para nós — priorizando conforto, qualidade e modelagens que valorizam o corpo feminino. Mais do que seguir tendências, acreditamos na liberdade de escolher aquilo que faz sentido para você.</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- NOSSA LOJA -->
+<section id="loja" class="section" aria-labelledby="loja-h2">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">Ambiente</span>
+      <h2 id="loja-h2">Nossa loja</h2>
+      <div class="divider"></div>
+      <p>Um espaço aconchegante e personalizado, pensado para cada detalhe da sua experiência. Localizada em Guaíba/RS, com atendimento sob agendamento.</p>
+    </div>
+    <div class="loja-grid" data-aos>
+      <div class="loja-foto wide" onclick="openLightbox(this, '.loja-foto')">
+        <img src="PB%20Coisas%20de%20Mulher_midias/009_foto_interna_da_loja_do_dia_do_aniversario_de_1_ano.jpg" alt="Interior da loja PB Coisas de Mulher em Guaíba, RS">
+      </div>
+      <div class="loja-foto" onclick="openLightbox(this, '.loja-foto')">
+        <img src="PB%20Coisas%20de%20Mulher_midias/011_foto_interna_da_loja_em_atendimento.jpg" alt="Atendimento personalizado na loja PB Coisas de Mulher">
+      </div>
+      <div class="loja-foto" onclick="openLightbox(this, '.loja-foto')">
+        <img src="PB%20Coisas%20de%20Mulher_midias/010_foto_interna_da_loja_esse_e_nosso_mural_de_musas_onde_temos_fotos_das_clientes_em_estilo_polaroide.jpg" alt="Mural das musas com fotos polaroide das clientes da PB">
+      </div>
+      <div class="loja-foto wide" onclick="openLightbox(this, '.loja-foto')">
+        <img src="PB%20Coisas%20de%20Mulher_midias/012_foto_interna_da_loja_quadros_que_mostram_nossa_historia_e_estilo.jpg" alt="Quadros com a história e estilo da PB Coisas de Mulher">
+      </div>
+      <div class="loja-foto wide" onclick="openLightbox(this, '.loja-foto')">
+        <img src="PB%20Coisas%20de%20Mulher_midias/013_aniversario_de_1_ano_de_loja_fisica.jpg" alt="Celebração de 1 ano da loja física da PB Coisas de Mulher">
+      </div>
+      <div class="loja-foto" onclick="openLightbox(this, '.loja-foto')">
+        <img src="PB%20Coisas%20de%20Mulher_midias/017_evento_de_preview_de_outono_inverno_e_dia_da_mulher.jpg" alt="Evento preview outono/inverno e Dia da Mulher PB">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUTOS -->
+<section id="produtos" class="section" aria-labelledby="produtos-h2">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">Coleções</span>
+      <h2 id="produtos-h2">Nossos produtos</h2>
+      <div class="divider"></div>
+      <p>Peças selecionadas com cuidado, do tamanho P ao GG. Encomendas em tamanhos especiais disponíveis conforme disponibilidade das marcas parceiras.</p>
+    </div>
+    <div class="produtos-grid" data-aos>
+      <div class="produto-card">
+        <div class="produto-img">
+          <img src="PB%20Coisas%20de%20Mulher_midias/042_look_fitness.jpg" alt="Linha fitness PB – leggings, tops e conjuntos para academia e esportes">
+          <span class="produto-badge">Linha fitness</span>
+        </div>
+        <div class="produto-body">
+          <h3>Moda fitness</h3>
+          <p>Peças que acompanham a sua rotina ativa com conforto, performance e estilo. Pensadas para academia, beach tennis e o dia a dia esportivo.</p>
+          <div class="produto-tags">
+            <span class="produto-tag">Leggings</span>
+            <span class="produto-tag">Tops</span>
+            <span class="produto-tag">Blusas</span>
+            <span class="produto-tag">Shorts</span>
+            <span class="produto-tag">Casacos</span>
+            <span class="produto-tag">Viseiras</span>
+          </div>
+          <span class="produto-sizes">Tamanhos P ao GG</span>
+        </div>
+      </div>
+      <div class="produto-card">
+        <div class="produto-img">
+          <img src="PB%20Coisas%20de%20Mulher_midias/030_ensaio_moda_praia_beachwear.jpg" alt="Moda praia PB – biquínis, maiôs e saídas de praia">
+          <span class="produto-badge">Moda praia</span>
+        </div>
+        <div class="produto-body">
+          <h3>Moda praia</h3>
+          <p>Para aproveitar cada momento à beira-mar com confiança e elegância. Biquínis, maiôs e saídas que valorizam a mulher em todos os formatos.</p>
+          <div class="produto-tags">
+            <span class="produto-tag">Biquínis</span>
+            <span class="produto-tag">Maiôs</span>
+            <span class="produto-tag">Saídas</span>
+            <span class="produto-tag">Beach tennis</span>
+          </div>
+          <span class="produto-sizes">Tamanhos P ao GG</span>
+        </div>
+      </div>
+      <div class="produto-card">
+        <div class="produto-img">
+          <img src="PB%20Coisas%20de%20Mulher_midias/003_socia_pamela_ensaio_de_fotos_mostrando_look_que_combina_o_fitness_com_looks_mais_casuais.jpeg" alt="Linha comfy PB – moletons, calças flare e conjuntos leves para o dia a dia">
+          <span class="produto-badge">Linha comfy</span>
+        </div>
+        <div class="produto-body">
+          <h3>Linha comfy</h3>
+          <p>Conforto e praticidade para todos os momentos. Peças que unem leveza, estilo e bem-estar do café da manhã ao happy hour.</p>
+          <div class="produto-tags">
+            <span class="produto-tag">Moletons</span>
+            <span class="produto-tag">Calças flare</span>
+            <span class="produto-tag">Conjuntos</span>
+            <span class="produto-tag">Térmicas</span>
+          </div>
+          <span class="produto-sizes">Tamanhos P ao GG</span>
+        </div>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:2.5rem">
+      <a href="https://wa.me/5551997026453?text=Olá!%20Gostaria%20de%20saber%20mais%20sobre%20os%20produtos%20da%20PB%20Coisas%20de%20Mulher" class="btn btn-primary" target="_blank" rel="noopener noreferrer">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Consultar disponibilidade pelo WhatsApp
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- GALERIA -->
+<section id="galeria" class="section" aria-labelledby="galeria-h2">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">Galeria</span>
+      <h2 id="galeria-h2">Momentos PB</h2>
+      <div class="divider"></div>
+      <p>Ensaios, eventos, lançamentos e o dia a dia da nossa comunidade.</p>
+    </div>
+    <div class="galeria-grid" data-aos>
+      <div class="galeria-item" onclick="openLightbox(this)">
+        <img src="PB%20Coisas%20de%20Mulher_midias/020_socia_pamela_ensaio_de_fotos_interno_loja.jpg" alt="Pamela Borges em ensaio fotográfico interno na loja PB">
+        <div class="galeria-overlay"></div>
+      </div>
+      <div class="galeria-item" onclick="openLightbox(this)">
+        <img src="PB%20Coisas%20de%20Mulher_midias/021_look_beach_tennis_esportes_de_raquete_fixed.png" alt="Look beach tennis PB Coisas de Mulher">
+        <div class="galeria-overlay"></div>
+      </div>
+      <div class="galeria-item" onclick="openLightbox(this)">
+        <img src="PB%20Coisas%20de%20Mulher_midias/027_ensaio_moda_praia_beachwear.jpeg" alt="Ensaio moda praia beachwear PB">
+        <div class="galeria-overlay"></div>
+      </div>
+      <div class="galeria-item" onclick="openLightbox(this)">
+        <img src="PB%20Coisas%20de%20Mulher_midias/014_desfile_de_roupas_da_marca_no_aniversario_de_1_ano_de_loja_fisica.jpg" alt="Desfile de roupas no aniversário de 1 ano da loja física PB">
+        <div class="galeria-overlay"></div>
+      </div>
+      <div class="galeria-item" onclick="openLightbox(this)">
+        <img src="PB%20Coisas%20de%20Mulher_midias/029_ensaio_moda_praia_beachwear.jpeg" alt="Look moda praia PB Coisas de Mulher">
+        <div class="galeria-overlay"></div>
+      </div>
+      <div class="galeria-item" onclick="openLightbox(this)">
+        <img src="PB%20Coisas%20de%20Mulher_midias/037_nosso_top_carol_tambem_conhecido_como_top_cropped_o_queridinho_da_pb.jpg" alt="Top Carol cropped, queridinho da PB Coisas de Mulher">
+        <div class="galeria-overlay"></div>
+      </div>
+      <div class="galeria-item" onclick="openLightbox(this)">
+        <img src="PB%20Coisas%20de%20Mulher_midias/025_look_beach_tennis_esportes_de_raquete.jpg" alt="Conjunto beach tennis PB Coisas de Mulher">
+        <div class="galeria-overlay"></div>
+      </div>
+      <div class="galeria-item" onclick="openLightbox(this)">
+        <img src="PB%20Coisas%20de%20Mulher_midias/036_aulao_promovido_pela_pb_no_projeto_pb_corpo_e_mente_em_parceria_com_a_academia_de_luta_da_cidade_tea.jpg" alt="Aulão PB Corpo e Mente em parceria com Team Nogueira">
+        <div class="galeria-overlay"></div>
+      </div>
+      <div class="galeria-item" onclick="openLightbox(this)">
+        <img src="PB%20Coisas%20de%20Mulher_midias/001_socia_pamela_ensaio_de_fotos_look_comfy.jpeg" alt="Pamela Borges em ensaio de fotos com look comfy da PB">
+        <div class="galeria-overlay"></div>
+      </div>
+      <div class="galeria-item" onclick="openLightbox(this)">
+        <img src="PB%20Coisas%20de%20Mulher_midias/004_socia_giovana_em_ensaio_de_fotos.jpg" alt="Giovana Marcela, co-fundadora da PB Coisas de Mulher, em ensaio de fotos">
+        <div class="galeria-overlay"></div>
+      </div>
+      <div class="galeria-item" onclick="openLightbox(this)">
+        <img src="PB%20Coisas%20de%20Mulher_midias/002_socia_pamela_ensaio_de_fotos_look_fitness.jpeg" alt="Pamela Borges em ensaio de fotos – look fitness">
+        <div class="galeria-overlay"></div>
+      </div>
+      <div class="galeria-item" onclick="openLightbox(this)">
+        <img src="PB%20Coisas%20de%20Mulher_midias/007_foto_interna_da_loja_do_dia_do_aniversario_de_1_ano.jpg" alt="Interior da loja no dia do aniversário de 1 ano">
+        <div class="galeria-overlay"></div>
+      </div>
+      <div class="galeria-item" onclick="openLightbox(this)">
+        <img src="PB%20Coisas%20de%20Mulher_midias/015_desfile_de_roupas_da_marca_no_aniversario_de_1_ano_de_loja_fisica.jpg" alt="Desfile de roupas da marca no aniversário de 1 ano da loja física PB">
+        <div class="galeria-overlay"></div>
+      </div>
+      <div class="galeria-item" onclick="openLightbox(this)">
+        <img src="PB%20Coisas%20de%20Mulher_midias/016_desfile_de_roupas_da_marca_no_aniversario_de_1_ano_de_loja_fisica.jpg" alt="Desfile de roupas da marca no aniversário de 1 ano da loja física PB">
+        <div class="galeria-overlay"></div>
+      </div>
+      <div class="galeria-item" onclick="openLightbox(this)">
+        <img src="PB%20Coisas%20de%20Mulher_midias/018_evento_de_preview_de_outono_inverno_e_dia_da_mulher.jpg" alt="Evento preview outono/inverno e Dia da Mulher PB">
+        <div class="galeria-overlay"></div>
+      </div>
+      <div class="galeria-item" onclick="openLightbox(this)">
+        <img src="PB%20Coisas%20de%20Mulher_midias/021_look_beach_tennis_esportes_de_raquete.png" alt="Look beach tennis PB Coisas de Mulher">
+        <div class="galeria-overlay"></div>
+      </div>
+      <div class="galeria-item" onclick="openLightbox(this)">
+        <img src="PB%20Coisas%20de%20Mulher_midias/022_look_beach_tennis_esportes_de_raquete_fixed.png" alt="Look beach tennis PB Coisas de Mulher">
+        <div class="galeria-overlay"></div>
+      </div>
+      <div class="galeria-item" onclick="openLightbox(this)">
+        <img src="PB%20Coisas%20de%20Mulher_midias/023_look_beach_tennis_esportes_de_raquete.jpeg" alt="Look beach tennis PB Coisas de Mulher">
+        <div class="galeria-overlay"></div>
+      </div>
+      <div class="galeria-item" onclick="openLightbox(this)">
+        <img src="PB%20Coisas%20de%20Mulher_midias/026_look_beach_tennis_esportes_de_raquete.jpg" alt="Look beach tennis PB Coisas de Mulher">
+        <div class="galeria-overlay"></div>
+      </div>
+      <div class="galeria-item" onclick="openLightbox(this)">
+        <img src="PB%20Coisas%20de%20Mulher_midias/031_ensaio_moda_praia_beachwear_fixed.png" alt="Ensaio moda praia beachwear PB">
+        <div class="galeria-overlay"></div>
+      </div>
+      <div class="galeria-item" onclick="openLightbox(this)">
+        <img src="PB%20Coisas%20de%20Mulher_midias/032_ensaio_moda_praia_beachwear_fixed.png" alt="Ensaio moda praia beachwear PB">
+        <div class="galeria-overlay"></div>
+      </div>
+      <div class="galeria-item" onclick="openLightbox(this)">
+        <img src="PB%20Coisas%20de%20Mulher_midias/033_nossa_mala_arara_para_eventos_exposicoes_e_bag_delivery.jpg" alt="Mala arara PB para eventos, exposições e bag delivery">
+        <div class="galeria-overlay"></div>
+      </div>
+      <div class="galeria-item" onclick="openLightbox(this)">
+        <img src="PB%20Coisas%20de%20Mulher_midias/034_evento_lancamento_moda_praia_brinde_de_parceira_dado_no_evento.jpg" alt="Lançamento moda praia – brinde de parceira dado no evento">
+        <div class="galeria-overlay"></div>
+      </div>
+      <div class="galeria-item" onclick="openLightbox(this)">
+        <img src="PB%20Coisas%20de%20Mulher_midias/038_regata_carol.jpg" alt="Regata Carol PB Coisas de Mulher">
+        <div class="galeria-overlay"></div>
+      </div>
+      <div class="galeria-item" onclick="openLightbox(this)">
+        <img src="PB%20Coisas%20de%20Mulher_midias/039_regata_carol.jpg" alt="Regata Carol PB Coisas de Mulher">
+        <div class="galeria-overlay"></div>
+      </div>
+      <div class="galeria-item" onclick="openLightbox(this)">
+        <img src="PB%20Coisas%20de%20Mulher_midias/040_regata_carol.jpg" alt="Regata Carol PB Coisas de Mulher">
+        <div class="galeria-overlay"></div>
+      </div>
+      <div class="galeria-item" onclick="openLightbox(this)">
+        <img src="PB%20Coisas%20de%20Mulher_midias/041_regata_carol.jpg" alt="Regata Carol PB Coisas de Mulher">
+        <div class="galeria-overlay"></div>
+      </div>
+      <div class="galeria-item" onclick="openLightbox(this)">
+        <img src="PB%20Coisas%20de%20Mulher_midias/043_midia_43.jpg" alt="PB Coisas de Mulher">
+        <div class="galeria-overlay"></div>
+      </div>
+      <div class="galeria-item" onclick="openLightbox(this)">
+        <img src="PB%20Coisas%20de%20Mulher_midias/044_midia_44.jpg" alt="PB Coisas de Mulher">
+        <div class="galeria-overlay"></div>
+      </div>
+      <div class="galeria-item" onclick="openLightbox(this)">
+        <img src="iloveimg-compressed/5.%20LOOKBOOK%20-%202627%2B2628.jpeg" alt="Lookbook fitness PB">
+        <div class="galeria-overlay"></div>
+      </div>
+      <div class="galeria-item" onclick="openLightbox(this)">
+        <img src="iloveimg-compressed/5.%20LOOKBOOK%20-%202627%2B2628%20(1).jpeg" alt="Lookbook fitness PB">
+        <div class="galeria-overlay"></div>
+      </div>
+      <div class="galeria-item" onclick="openLightbox(this)">
+        <img src="iloveimg-compressed/IMG05074.jpg" alt="Lookbook PB – calça flare">
+        <div class="galeria-overlay"></div>
+      </div>
+      <div class="galeria-item" onclick="openLightbox(this)">
+        <img src="iloveimg-compressed/IMG05088.jpg" alt="Lookbook PB – calça flare costas">
+        <div class="galeria-overlay"></div>
+      </div>
+      <div class="galeria-item" onclick="openLightbox(this)">
+        <img src="iloveimg-compressed/photo_2026-02-10_08-22-42.jpg" alt="Look fitness PB">
+        <div class="galeria-overlay"></div>
+      </div>
+      <div class="galeria-item" onclick="openLightbox(this)">
+        <img src="iloveimg-compressed/photo_2026-02-10_08-22-42%20(2).jpg" alt="Look fitness PB">
+        <div class="galeria-overlay"></div>
+      </div>
+      <div class="galeria-item" onclick="openLightbox(this)">
+        <img src="iloveimg-compressed/photo_2026-02-19_08-42-49.jpg" alt="Look fitness PB">
+        <div class="galeria-overlay"></div>
+      </div>
+      <div class="galeria-item" onclick="openLightbox(this)">
+        <img src="iloveimg-compressed/photo_2026-02-19_08-42-50.jpg" alt="Look fitness PB">
+        <div class="galeria-overlay"></div>
+      </div>
+      <div class="galeria-item" onclick="openLightbox(this)">
+        <img src="iloveimg-compressed/4.%20INFLUENCER%20-%203390%2B3391%20-%20FOTO%20-%20KAROL.jpeg" alt="Influencer Karol – look comfy PB">
+        <div class="galeria-overlay"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DEPOIMENTOS -->
+<section id="depoimentos" class="section" aria-labelledby="depoimentos-h2">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">Avaliações</span>
+      <h2 id="depoimentos-h2">O que nossas clientes dizem</h2>
+      <div class="divider"></div>
+      <p>A melhor propaganda é a satisfação de quem já usou e amou.</p>
+    </div>
+    <div class="depoimentos-grid" data-aos>
+      <!-- Priscila Siqueira -->
+      <div class="depoimento-card">
+        <div class="depoimento-stars">★★★★★</div>
+        <div class="depoimento-header">
+          <div class="depoimento-avatar" aria-hidden="true">P</div>
+          <div class="depoimento-meta">
+            <div class="depoimento-nome">Priscila Siqueira</div>
+            <div class="depoimento-data">26 de fev. de 2025</div>
+          </div>
+        </div>
+        <p class="depoimento-texto">Ótimo atendimento das meninas, foram muito atenciosas me atendendo a distância. Os produtos lindos e de qualidade.</p>
+        <div class="depoimento-source">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg>
+          Google
+        </div>
+      </div>
+      <!-- Tati Santos -->
+      <div class="depoimento-card">
+        <div class="depoimento-stars">★★★★★</div>
+        <div class="depoimento-header">
+          <div class="depoimento-avatar" aria-hidden="true">T</div>
+          <div class="depoimento-meta">
+            <div class="depoimento-nome">Tati Santos</div>
+            <div class="depoimento-data">20 de fev. de 2025 · Local Guide</div>
+          </div>
+        </div>
+        <p class="depoimento-texto">Uma loja antenada nos lançamentos, com proprietárias preocupadas em ajudar a nos deixar ainda mais lindas nessa caminhada árdua das rotinas fit's, com produtos de ótima qualidade e excelente variedade. Um ambiente ótimo que funciona fora de hora e que auxilia muito nestas rotinas diárias corridas que temos. Tu liga pra elas e elas prontamente te atendem no espaço agradável e cheio de mimos pra gente!!!!</p>
+        <div class="depoimento-source">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg>
+          Google
+        </div>
+      </div>
+      <!-- Bruna Pacheco -->
+      <div class="depoimento-card">
+        <div class="depoimento-stars">★★★★★</div>
+        <div class="depoimento-header">
+          <div class="depoimento-avatar" aria-hidden="true">B</div>
+          <div class="depoimento-meta">
+            <div class="depoimento-nome">Bruna Pacheco</div>
+            <div class="depoimento-data">20 de fev. de 2025</div>
+          </div>
+        </div>
+        <p class="depoimento-texto">Recomendo super. Atendimento diferenciado, as meninas sempre muito atenciosas e os produtos de ótima qualidade.</p>
+        <div class="depoimento-source">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg>
+          Google
+        </div>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:3rem">
+      <p style="font-size:1rem;color:var(--mid);margin-bottom:1rem">Quer compartilhar a sua experiência?</p>
+      <a href="https://wa.me/5551997026453?text=Olá!%20Quero%20compartilhar%20minha%20experiência%20com%20a%20PB%20Coisas%20de%20Mulher" class="btn btn-primary" target="_blank" rel="noopener noreferrer">Compartilhar meu depoimento</a>
+    </div>
+  </div>
+</section>
+
+<!-- CONTATO -->
+<section id="contato" class="section" aria-labelledby="contato-h2">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">Fale conosco</span>
+      <h2 id="contato-h2">Entre em contato</h2>
+      <div class="divider"></div>
+      <p>Atendemos com prazer! Fale conosco para agendamentos, dúvidas ou para conhecer as novidades.</p>
+    </div>
+    <div class="contato-grid" data-aos>
+      <div class="contato-info">
+        <h3>Informações de contato</h3>
+        <div class="contato-item">
+          <div class="contato-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.88 9.5a19.79 19.79 0 01-3.07-8.67A2 2 0 012.82 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L7.09 9.91a16 16 0 006 6l.97-.97a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg>
+          </div>
+          <div class="contato-detail">
+            <strong>WhatsApp</strong>
+            <a href="https://wa.me/5551997026453" target="_blank" rel="noopener noreferrer">(51) 99702-6453</a>
+          </div>
+        </div>
+        <div class="contato-item">
+          <div class="contato-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          </div>
+          <div class="contato-detail">
+            <strong>E-mail</strong>
+            <a href="mailto:pbcoisas.mulher@gmail.com">pbcoisas.mulher@gmail.com</a>
+          </div>
+        </div>
+        <div class="contato-item">
+          <div class="contato-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          </div>
+          <div class="contato-detail">
+            <strong>Endereço</strong>
+            <span>Rua São Geraldo, Ermo, 489<br>3º andar, sala 304<br>Guaíba – RS</span>
+          </div>
+        </div>
+        <div class="contato-item">
+          <div class="contato-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><polyline points="12,6 12,12 16,14"/></svg>
+          </div>
+          <div class="contato-detail">
+            <strong>Horário</strong>
+            <span>Atendimento sob agendamento</span>
+          </div>
+        </div>
+        <div class="contato-item">
+          <div class="contato-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+          </div>
+          <div class="contato-detail">
+            <strong>Instagram</strong>
+            <a href="https://www.instagram.com/pbcoisasdemulher" target="_blank" rel="noopener noreferrer">@pbcoisasdemulher</a>
+          </div>
+        </div>
+        <a href="https://wa.me/5551997026453?text=Olá!%20Vim%20pelo%20site%20e%20gostaria%20de%20fazer%20um%20agendamento" class="btn btn-wa" style="width:100%;margin-top:1rem" target="_blank" rel="noopener noreferrer">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          Agendar pelo WhatsApp
+        </a>
+      </div>
+      <div class="mapa-wrap">
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3450.989893009192!2d-51.316361799999996!3d-30.123102699999997!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x951981003ebfd891%3A0x12d035b8517a97b0!2sPB%20COISAS%20DE%20MULHER!5e0!3m2!1spt-BR!2sbr!4v1781271096492!5m2!1spt-BR!2sbr"
+          title="Localização da PB Coisas de Mulher – Rua São Geraldo 489, Guaíba/RS"
+          loading="lazy"
+          allowfullscreen
+          referrerpolicy="no-referrer-when-downgrade"
+        ></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <img src="logos/img300.jpg" alt="PB Coisas de Mulher" class="footer-logo-img">
+        <p>Curadoria de moda fitness, praia e comfywear para mulheres reais. Cada peça escolhida com cuidado, pensando no seu conforto e bem-estar.</p>
+        <p class="footer-cnpj">CNPJ: 51.538.480/0001-80</p>
+        <div class="social-links">
+          <a href="https://www.instagram.com/pbcoisasdemulher" class="social-link" target="_blank" rel="noopener noreferrer" aria-label="Instagram da PB Coisas de Mulher">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+          </a>
+          <a href="https://wa.me/5551997026453" class="social-link" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp da PB Coisas de Mulher">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          </a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Navegação</h4>
+        <nav class="footer-links" aria-label="Links do rodapé">
+          <a href="#inicio">Início</a>
+          <a href="#sobre">Sobre nós</a>
+          <a href="#loja">Nossa loja</a>
+          <a href="#produtos">Produtos</a>
+          <a href="#galeria">Galeria</a>
+          <a href="#depoimentos">Depoimentos</a>
+          <a href="#contato">Contato</a>
+        </nav>
+      </div>
+      <div class="footer-col">
+        <h4>Contato</h4>
+        <div class="footer-contact-list">
+          <a href="https://wa.me/5551997026453" target="_blank" rel="noopener noreferrer">(51) 99702-6453</a>
+          <a href="mailto:pbcoisas.mulher@gmail.com">pbcoisas.mulher@gmail.com</a>
+          <span>Rua São Geraldo, Ermo, 489<br>3º andar, sala 304<br>Guaíba – RS</span>
+          <span>Atendimento sob agendamento</span>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 PB Coisas de Mulher. Todos os direitos reservados.</p>
+      <p>Guaíba – Rio Grande do Sul</p>
+    </div>
+  </div>
+</footer>
+
+<!-- WHATSAPP FLOAT -->
+<a href="https://wa.me/5551997026453" class="whatsapp-float" target="_blank" rel="noopener noreferrer" aria-label="Falar com a PB Coisas de Mulher pelo WhatsApp">
+  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Visualização ampliada" onclick="closeLightbox(event)">
+  <button class="lightbox-close" onclick="closeLightbox()" aria-label="Fechar">×</button>
+  <button class="lightbox-prev" onclick="event.stopPropagation();changeLightbox(-1)" aria-label="Anterior">&#8249;</button>
+  <img id="lightboxImg" src="" alt="">
+  <button class="lightbox-next" onclick="event.stopPropagation();changeLightbox(1)" aria-label="Próximo">&#8250;</button>
+  <span class="lightbox-counter" id="lightboxCounter"></span>
+</div>
+
+<!-- MONTESITE FOOTER -->
+<div id="montesite-footer-badge"></div>
+<script src="https://vaabpicspdbolvutnscp.supabase.co/functions/v1/get-footer-iframe"></script>
+
+<script>
+  // Header scroll
+  const header = document.getElementById('header');
+  window.addEventListener('scroll', () => {
+    header.classList.toggle('scrolled', window.scrollY > 50);
+  }, {passive: true});
+
+  // Mobile menu
+  const menuToggle = document.getElementById('menuToggle');
+  const mobileNav = document.getElementById('mobileNav');
+  menuToggle.addEventListener('click', () => {
+    const open = mobileNav.classList.toggle('active');
+    menuToggle.setAttribute('aria-expanded', open);
+  });
+  mobileNav.querySelectorAll('a').forEach(a => {
+    a.addEventListener('click', () => {
+      mobileNav.classList.remove('active');
+      menuToggle.setAttribute('aria-expanded', 'false');
+    });
+  });
+
+  // Scroll animations
+  const aosEls = document.querySelectorAll('[data-aos]');
+  const aosObserver = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('aos-animate'); aosObserver.unobserve(e.target); }
+    });
+  }, {threshold: 0.1, rootMargin: '0px 0px -40px 0px'});
+  aosEls.forEach(el => aosObserver.observe(el));
+
+  // Lightbox
+  let lightboxImages = [];
+  let lightboxIndex = 0;
+  function updateLightboxUI() {
+    document.getElementById('lightboxImg').src = lightboxImages[lightboxIndex].src;
+    document.getElementById('lightboxImg').alt = lightboxImages[lightboxIndex].alt;
+    document.getElementById('lightboxCounter').textContent = (lightboxIndex + 1) + ' / ' + lightboxImages.length;
+  }
+  function openLightbox(el, selector = '.galeria-item') {
+    const items = document.querySelectorAll(selector);
+    lightboxImages = Array.from(items).map(item => ({
+      src: item.querySelector('img').src,
+      alt: item.querySelector('img').alt
+    }));
+    lightboxIndex = Array.from(items).indexOf(el);
+    const lb = document.getElementById('lightbox');
+    updateLightboxUI();
+    lb.classList.add('active');
+    document.body.style.overflow = 'hidden';
+  }
+  function changeLightbox(dir) {
+    lightboxIndex = (lightboxIndex + dir + lightboxImages.length) % lightboxImages.length;
+    updateLightboxUI();
+  }
+  function closeLightbox(event) {
+    if (!event || event.target === document.getElementById('lightbox')) {
+      document.getElementById('lightbox').classList.remove('active');
+      document.body.style.overflow = '';
+    }
+  }
+  document.addEventListener('keydown', e => {
+    if (!document.getElementById('lightbox').classList.contains('active')) return;
+    if (e.key === 'Escape') closeLightbox();
+    else if (e.key === 'ArrowLeft') changeLightbox(-1);
+    else if (e.key === 'ArrowRight') changeLightbox(1);
+  });
+</script>
+</body>
+</html>
