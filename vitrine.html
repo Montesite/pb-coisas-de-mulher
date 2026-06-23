@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Demonstração de Vitrine — PB Coisas de Mulher</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" type="image/jpeg" href="logos/img304.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,600&family=Great+Vibes&family=Nunito:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    :root{
+      --coral:#EB4615;
+      --pink:#ED018B;
+      --white:#ffffff;
+      --dark:#1a1a1a;
+      --mid:#555555;
+      --grad:linear-gradient(135deg,#EB4615 0%,#ED018B 100%);
+      --shadow-sm:0 2px 8px rgba(0,0,0,.08);
+      --shadow-md:0 8px 24px rgba(0,0,0,.12);
+      --hh:80px;
+    }
+
+    /* Remove scroll da página — iframe ocupa tudo */
+    html, body {
+      overflow: hidden;
+      height: 100%;
+      width: 100%;
+    }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      color: var(--dark);
+      background: var(--white);
+      display: flex;
+      flex-direction: column;
+    }
+
+    a { text-decoration: none; color: inherit; }
+
+    /* ── HEADER ── */
+    #header {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%;
+      height: var(--hh);
+      background: rgba(255,255,255,.97);
+      backdrop-filter: blur(10px);
+      box-shadow: var(--shadow-sm);
+      z-index: 1000;
+      flex-shrink: 0;
+    }
+    .container { width:100%; max-width:1200px; margin:0 auto; padding:0 1.5rem; }
+    .header-inner {
+      height: var(--hh);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+    }
+    .logo-wrap img { height: 52px; width: auto; object-fit: contain; }
+
+    .nav-back {
+      display: inline-flex;
+      align-items: center;
+      gap: .5rem;
+      font-family: 'Nunito', sans-serif;
+      font-size: .875rem;
+      font-weight: 700;
+      color: var(--mid);
+      padding: .45rem .85rem;
+      border-radius: 50px;
+      transition: all .2s ease;
+    }
+    .nav-back:hover { color: var(--coral); background: rgba(235,70,21,.07); }
+    .nav-back svg { width: 16px; height: 16px; }
+
+    .btn-vitrine-header {
+      display: inline-flex;
+      align-items: center;
+      gap: .4rem;
+      padding: .55rem 1.2rem;
+      background: var(--grad);
+      color: var(--white);
+      border-radius: 50px;
+      font-size: .85rem;
+      font-weight: 700;
+      font-family: 'Nunito', sans-serif;
+      transition: all .3s ease;
+    }
+    .btn-vitrine-header:hover { opacity: .88; transform: translateY(-1px); box-shadow: 0 4px 12px rgba(235,70,21,.4); }
+
+    /* ── IFRAME ── */
+    #vitrine-frame {
+      position: fixed;
+      top: var(--hh);
+      left: 0;
+      width: 100%;
+      border: none;
+      background: #fafafa;
+    }
+
+    @media (max-width: 600px) {
+      :root { --hh: 68px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header id="header">
+    <div class="container">
+      <div class="header-inner">
+        <a href="index.html" class="logo-wrap" aria-label="PB Coisas de Mulher – início">
+          <img src="logos/img300.jpg" alt="Logo PB Coisas de Mulher">
+        </a>
+
+        <a href="index.html" class="nav-back" aria-label="Voltar ao site">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M19 12H5M12 5l-7 7 7 7"/>
+          </svg>
+          Voltar ao site
+        </a>
+
+        <a href="https://pbcoisasdemulher.egestor.com.br/vitrine/" target="_blank" rel="noopener" class="btn-vitrine-header">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/>
+          </svg>
+          Abrir em nova aba
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- IFRAME DA VITRINE -->
+  <iframe
+    id="vitrine-frame"
+    src="https://pbcoisasdemulher.egestor.com.br/vitrine/"
+    title="Vitrine PB Coisas de Mulher"
+    allowfullscreen
+    loading="eager">
+  </iframe>
+
+  <script>
+    /* Calcula altura do iframe dinamicamente: 100vh - header */
+    function resizeFrame() {
+      var hh  = document.getElementById('header').offsetHeight;
+      var frame = document.getElementById('vitrine-frame');
+      frame.style.height = (window.innerHeight - hh) + 'px';
+    }
+    resizeFrame();
+    window.addEventListener('resize', resizeFrame);
+  </script>
+</body>
+</html>
